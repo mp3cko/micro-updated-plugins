@@ -510,8 +510,11 @@ end
 -- If it's actually a file, open it in a new vsplit
 -- THIS EXPECTS ZERO-BASED Y
 local function try_open_at_y(y)
+	-- 0 = header (current dir path), 1 = separator — silently ignore
+	if y == 0 or y == 1 then
+		return
 	-- 2 is the zero-based index of ".."
-	if y == 2 then
+	elseif y == 2 then
 		go_back_dir()
 	elseif y > 2 and not scanlist_is_empty() then
 		-- -2 to conform to our scanlist "missing" first 3 indicies
