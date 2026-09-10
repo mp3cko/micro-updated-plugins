@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 
+### Fixed
+
+- Mouse clicks now let Micro position the cursor natively (via pre/post mouse-press handlers) instead of manually computing the click location, fixing incorrect click targeting with softwrap enabled
+- Crashes from clicking on stale/out-of-range scanlist entries by adding nil checks around `scanlist[y]` and `tree_view`
+- Tab navigation in the tree view being swallowed by the autocomplete popup; autocomplete is now disabled in the tree view
+- Clicking the header or separator lines no longer errors or triggers unintended actions
+
+### Changed
+
+- Default tree pane width reduced from 30 to 25
+
 ## [3.4.0] - 2018-10-22
 
 ### Fixed
